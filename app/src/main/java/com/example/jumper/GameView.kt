@@ -136,7 +136,8 @@ class GameView(context: Context) : View(context) {
                 val withinX = heroX + heroW > p.x + 4f && heroX < p.x + p.width - 4f
                 if (withinX && feet >= p.y && feet <= p.y + 26f) {
                     heroY = p.y - heroH
-                    heroVy = -jumpPowerif (p.coin) {
+                    heroVy = -jumpPower
+                    if (p.coin) {
                         p.coin = false
                         collected++
                         onScore?.invoke(collected)
@@ -250,7 +251,8 @@ class GameView(context: Context) : View(context) {
             paint.textSize = w * 0.10f
             c.drawText("Конец", w / 2f, h * 0.42f, paint)
             paint.textSize = w * 0.06f
-            c.drawText("Монет: $collected", w / 2f, h * 0.50f, paint)c.drawText("Высота: $height м", w / 2f, h * 0.56f, paint)
+            c.drawText("Монет: $collected", w / 2f, h * 0.50f, 
+            paint)c.drawText("Высота: $height м", w / 2f, h * 0.56f, paint)
             paint.color = 0xFFFFD277.toInt()
             c.drawText("Нажмите, чтобы начать заново", w / 2f, h * 0.66f, paint)
             paint.textAlign = Paint.Align.LEFT
