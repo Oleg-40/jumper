@@ -249,8 +249,8 @@ class GameView(context: Context) : View(context) {
             paint.color = Color.WHITE
             paint.textAlign = Paint.Align.CENTER
             paint.textSize = w * 0.10f
-            c.drawText("Конец", w / 2f, h * 0.42f, paint)
-            paint.textSize = w * 0.06f
+                        c.drawText("Монет: $collected", w / 2f, h * 0.50f, paint)
+            c.drawText("Высота: $height м", w / 2f, h * 0.56f, paint)
             c.drawText("Монет: $collected", w / 2f, h * 0.50f, 
             paint)c.drawText("Высота: $height м", w / 2f, h * 0.56f, paint)
             paint.color = 0xFFFFD277.toInt()
