@@ -46,7 +46,7 @@ class GameView(context: Context) : View(context) {
     private var lastTick = 0L
     private var timeMs = 0L
 
-    private class Plat(val x: Float, val y: Float, val width: Float, var coin: Boolean)
+    private class Plat(val x: Float, var y: Float, val width: Float, var coin: Boolean)
 
     private val ticker = object : Runnable {
         override fun run() {
@@ -144,7 +144,7 @@ class GameView(context: Context) : View(context) {
             for (p in platforms) p.y += shift
             // убираем ушедшие вниз, добавляем сверху
             platforms.removeAll { it.y > h + 120f }
-            var topY = (platforms.minOfOrNull { it.y } ?: h) - h * 0.16f
+            var topY: Float = (platforms.minOfOrNull { it.y } ?: h) - h * 0.16f
             while (topY > -h * 0.4f) {
                 addPlatformAt(topY)
                 topY = topY - h * 0.16f
