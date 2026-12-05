@@ -250,7 +250,7 @@ class GameView(context: Context) : View(context) {
             paint.textAlign = Paint.Align.CENTER
             paint.textSize = w * 0.10f
             c.drawText("Монет: $collected", w / 2f, h * 0.50f,paint)
-.           c.drawText("Высота: $height м", w / 2f, h * 0.56f, paint)
+           c.drawText("Высота: $height м", w / 2f, h * 0.56f, paint)
             paint.color = 0xFFFFD277.toInt()
             c.drawText("Нажмите, чтобы начать заново", w / 2f, h * 0.66f, paint)
             paint.textAlign = Paint.Align.LEFT
