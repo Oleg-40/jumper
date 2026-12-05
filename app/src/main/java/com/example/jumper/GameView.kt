@@ -144,7 +144,8 @@ class GameView(context: Context) : View(context) {
             for (p in platforms) p.y += shift
             // убираем ушедшие вниз, добавляем сверху
             platforms.removeAll { it.y > h + 120f }
-            var topY = (platforms.minOfOrNull { it.y } ?: h) - h * 0.16f
+            var topY = (platforms.minOfOrNull 
+          { it.y } ?: h) - h * 0.16f
             while (topY > -h * 0.4f) {
                 addPlatformAt(topY)
                 topY -= h * 0.16f
