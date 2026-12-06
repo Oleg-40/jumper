@@ -1,7 +1,6 @@
 package com.example.jumper
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.WindowManager
@@ -36,19 +35,15 @@ class MainActivity : Activity() {
             game.post { title = "Прыгун · " + collected + "  (рекорд: " + bestCoins + ")" }
         }
 
+        // Экран смерти рисует сам GameView: монеты, высота,
+        // кнопки «Продолжить» и «Заново». Системное окно не открываем —
+        // иначе оно перекрывает экран и всё появляется мгновенно.
         game.onGameOver = { collected ->
             game.post {
                 if (collected > bestCoins) {
                     bestCoins = collected
                     prefs.edit().putInt("bestCoins", bestCoins).apply()
                 }
-                AlertDialog.Builder(this)
-                    .setTitle("Конец")
-                    .setMessage("Монет собрано: " + collected + "\nРекорд: " + bestCoins + "\n\nЕщё раз?")
-                    .setCancelable(false)
-                    .setPositiveButton("Заново") { _, _ -> game.restart() }
-                    .setNegativeButton("Выход") { _, _ -> finish() }
-                    .show()
             }
         }
 
